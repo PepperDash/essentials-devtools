@@ -16,3 +16,5 @@ jobs:
       version: ${{ needs.getVersion.outputs.version }}
       tag: ${{ needs.getVersion.outputs.tag }}
       channel: ${{ needs.getVersion.outputs.channel }}
+      # Devtools isn't a user interface or wrapper app for a configuration, so it isn't registered with Portal
+      metadataKind: none

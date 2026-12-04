@@ -1,0 +1,26 @@
+name: PepperDash Release Metadata
+
+# Withdraws a release from Portal (a manual run, which GitHub only offers once this file is on the
+# default branch). Devtools releases are no longer registered with Portal (metadataKind: none in
+# ci.yaml); this removes the ones registered before that.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'The release tag, e.g. v1.12.0'
+        required: true
+        type: string
+
+jobs:
+  withdraw:
+    uses: PepperDash/workflow-templates/.github/workflows/pepperdash-metadata.yml@main
+    # GitHub checks every job in the called workflow against these before the run starts, and its
+    # publish job asks for contents: write, even though only its withdraw job runs here
+    permissions:
+      contents: write
+      id-token: write
+    with:
+      tag: ${{ inputs.tag }}
+      mode: withdraw
+      kind: userInterface
